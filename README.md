@@ -10,9 +10,11 @@ Classifies photos of waste as **organic** or **recyclable** using transfer learn
 
 [How it works](#how-it-works) · [Results](#results) · [Getting started](#getting-started) · [Project layout](#project-layout)
 
-</div>
+<img src="docs/media/demo.gif" width="760" alt="EcoClean web app classifying a photo of a crushed plastic bottle and then a photo of a banana, with a confidence score for each class">
 
-<!-- DEMO GIF: add docs/media/demo.gif here once a v2 model has been trained -->
+<sub>Demo of the first version of the app (v1).</sub>
+
+</div>
 
 EcoClean covers the full path from raw images to a small web app: it checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
 
@@ -91,6 +93,7 @@ python app.py
 ├── class_names.json                             Class order used by the model
 ├── results/                                     v1 metrics and removed duplicates
 ├── reports/figures/                             Charts used in this README
+├── docs/media/                                  Demo recording and social preview
 ├── tests/                                       App and notebook tests
 └── .github/                                     CI, security scans, issue templates
 ```

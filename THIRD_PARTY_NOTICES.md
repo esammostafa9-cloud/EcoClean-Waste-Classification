@@ -20,3 +20,7 @@ The photos were collected from the web, so individual images may still belong to
 - **Source:** [Oxford VGG project](https://www.robots.ox.ac.uk/~vgg/research/very_deep/), ported to Keras
 - **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - The weights were trained on ImageNet, which has its own [terms of access](https://image-net.org/download).
+
+## Demo recording
+
+The sample photos shown in [`docs/media/demo.gif`](docs/media/demo.gif) belong to their respective owners. They are not covered by the MIT license.
