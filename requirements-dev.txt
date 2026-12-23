@@ -1,3 +1,10 @@
 -r requirements.txt
-pytest>=8,<10
-ruff>=0.9
+
+# Notebook
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+
+# Checks
+pytest==9.2.0
+ruff==0.17.7
