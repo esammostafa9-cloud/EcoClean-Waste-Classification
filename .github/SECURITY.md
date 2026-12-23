@@ -6,7 +6,7 @@ Please do not open a public issue for a security problem. Open the repository's 
 
 ## Scope
 
-In scope: the notebook, `app.py`, the tests and the GitHub Actions workflows.
+In scope: the notebook, `app.py`, the `ecoclean` package, the tests and the GitHub Actions workflows.
 
 Out of scope: vulnerabilities in third-party packages or services themselves (report those to their maintainers), and wrong predictions, which are a model limitation.
 
@@ -20,3 +20,4 @@ Only the latest release receives security fixes.
 - The dataset download is checked against a known SHA-256 value, and zip entries that would extract outside the data folder are rejected.
 - Models load with Keras `safe_mode=True`. Do not load `.keras` or `.h5` files from sources you do not trust: a model file can contain code.
 - The app limits upload size, rejects oversized images and keeps error details in the server log.
+- Uploaded photos are deleted from the server after about an hour. The app keeps no run history and sends no usage analytics.

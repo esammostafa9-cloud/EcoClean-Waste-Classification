@@ -4,7 +4,7 @@
 
 Classifies photos of waste as **organic** or **recyclable** using transfer learning.
 
-[![CI](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/ci.yml/badge.svg)](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/ci.yml) [![Security](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/security.yml/badge.svg)](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/security.yml) ![Python 3.11](https://img.shields.io/badge/Python-3.11-3776AB?logo=python&logoColor=white) ![TensorFlow 2.21](https://img.shields.io/badge/TensorFlow-2.21-FF6F00?logo=tensorflow&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+[![CI](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/ci.yml/badge.svg)](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/ci.yml) [![Security](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/security.yml/badge.svg)](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/security.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![TensorFlow 2.22](https://img.shields.io/badge/TensorFlow-2.22-FF6F00?logo=tensorflow&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/esammostafa9-cloud/EcoClean-Waste-Classification/blob/main/notebooks/waste_classification_vgg16.ipynb)
 
@@ -36,7 +36,7 @@ flowchart LR
 - **Safe by default.** The dataset is checksum-verified, zip paths are checked, and models load in Keras `safe_mode`.
 
 <p align="center">
-  <img src="reports/figures/class_distribution.png" width="560" alt="Bar chart of images per class after duplicate removal: about 400 per class for training, 100 for validation and 99 for testing">
+  <img src="results/figures/class_distribution.png" width="560" alt="Bar chart of images per class after duplicate removal: about 400 per class for training, 100 for validation and 99 for testing">
 </p>
 
 ## Results
@@ -61,7 +61,7 @@ flowchart LR
 
 <br>
 
-<img src="reports/figures/v1_training_history.png" width="760" alt="v1 accuracy and loss curves for the frozen and fine-tuning phases">
+<img src="results/figures/v1_training_history.png" width="760" alt="v1 accuracy and loss curves for the frozen and fine-tuning phases">
 
 </details>
 
@@ -73,7 +73,7 @@ Open the [notebook in Colab](https://colab.research.google.com/github/esammostaf
 
 ### Run the app
 
-Requires Python 3.11.
+Requires Python 3.12, ideally in a [virtual environment](https://docs.python.org/3/library/venv.html).
 
 ```bash
 git clone https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification.git && cd EcoClean-Waste-Classification && pip install -r requirements.txt
@@ -85,17 +85,32 @@ Trained weights are not included. Copy `model.keras` from your Colab results nex
 python app.py
 ```
 
+### Use the model from Python
+
+With `model.keras` in place, run this from the project folder:
+
+```python
+from PIL import Image
+from ecoclean.classifier import classify
+
+print(classify(Image.open("photo.jpg")))  # probability of "organic" and "recyclable"
+```
+
 ## Project layout
 
 ```text
-├── notebooks/waste_classification_vgg16.ipynb   Data checks, training, evaluation, export
-├── app.py                                       Gradio app
-├── class_names.json                             Class order used by the model
-├── results/                                     v1 metrics and removed duplicates
-├── reports/figures/                             Charts used in this README
-├── docs/media/                                  Demo recording and social preview
-├── tests/                                       App and notebook tests
-└── .github/                                     CI, security scans, issue templates
+├── app.py                     Gradio web app
+├── ecoclean/
+│   ├── classifier.py          Loads the model and classifies an image
+│   └── class_names.json       Class order used by the model
+├── notebooks/
+│   └── waste_classification_vgg16.ipynb   Data checks, training, evaluation, export
+├── results/                   v1 metrics, removed duplicates and charts
+├── tests/                     App, classifier and notebook tests
+├── docs/media/                Demo recording and social preview
+├── requirements.txt           Packages for the app
+├── requirements-dev.txt       Adds packages for the notebook, tests and linting
+└── .github/                   CI, security scans, issue templates
 ```
 
 ## Limitations

@@ -4,7 +4,7 @@ Thanks for helping. Small, focused pull requests are the easiest to review.
 
 ## Set up
 
-Requires Python 3.11.
+Requires Python 3.12.
 
 ```bash
 git clone https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification.git
@@ -17,7 +17,7 @@ pip install -r requirements-dev.txt
 ## Before you open a pull request
 
 ```bash
-ruff check . && ruff format --check app.py tests
+ruff check . && ruff format --check .
 pytest -m "not slow"
 ```
 
@@ -29,5 +29,7 @@ If you changed the notebook, also run `pytest -m slow`. It downloads the dataset
 4. Do not commit dataset images, model files, or any key or token.
 
 ## Where to start
+
+Please follow the [code of conduct](.github/CODE_OF_CONDUCT.md).
 
 Issues labelled [`good first issue`](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/labels/good%20first%20issue) are small and scoped. Questions go to [Discussions](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/discussions).
