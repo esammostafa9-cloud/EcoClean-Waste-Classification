@@ -1,0 +1,6 @@
+path,duplicate_of,reason
+train/O/O_1419.jpg,train/O/O_117.jpg,duplicate within train
+test/O/O_1328.jpg,train/O/O_702.jpg,test image duplicates a training image
+train/R/R_986.jpg,train/R/R_150.jpg,duplicate within train
+train/R/R_641.jpg,train/R/R_310.jpg,duplicate within train
+test/R/R_1286.jpg,train/R/R_817.jpg,test image duplicates a training image

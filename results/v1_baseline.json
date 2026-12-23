@@ -1,0 +1,9 @@
+{
+  "model": "v1 (VGG16, 150x150 input, pixels/255, sigmoid head)",
+  "notes": "v1 weights re-scored on the 198-image test set after duplicate removal.",
+  "test_images": 198,
+  "accuracy": 0.8535,
+  "accuracy_95ci": [0.803, 0.904],
+  "macro_f1": 0.8534,
+  "roc_auc": 0.9281
+}
