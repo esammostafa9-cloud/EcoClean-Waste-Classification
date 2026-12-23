@@ -28,8 +28,6 @@ If you changed the notebook, also run `pytest -m slow`. It downloads the dataset
 3. Clear the notebook's outputs before committing. The tests check this.
 4. Do not commit dataset images, model files, or any key or token.
 
-## Where to start
+## Questions and conduct
 
-Please follow the [code of conduct](.github/CODE_OF_CONDUCT.md).
-
-Issues labelled [`good first issue`](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/labels/good%20first%20issue) are small and scoped. Questions go to [Discussions](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/discussions).
+Questions and ideas go to [Discussions](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/discussions). Please follow the [code of conduct](.github/CODE_OF_CONDUCT.md).

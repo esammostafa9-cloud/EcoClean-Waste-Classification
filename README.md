@@ -123,7 +123,7 @@ This is an educational project, not a guide to local recycling rules.
 
 ## Contributing
 
-Bug reports and small pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) and the [good first issues](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/labels/good%20first%20issue). Please report security problems [privately](.github/SECURITY.md).
+Bug reports and small pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security problems [privately](.github/SECURITY.md).
 
 ## License and credits
 
