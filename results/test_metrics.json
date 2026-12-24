@@ -1,0 +1,17 @@
+{
+  "test_images": 198,
+  "accuracy": 0.9394,
+  "accuracy_95ci": [
+    0.904,
+    0.9697
+  ],
+  "macro_precision": 0.9396,
+  "macro_recall": 0.9394,
+  "macro_f1": 0.9394,
+  "macro_f1_95ci": [
+    0.9038,
+    0.9697
+  ],
+  "roc_auc": 0.9857,
+  "test_loss": 0.1536
+}

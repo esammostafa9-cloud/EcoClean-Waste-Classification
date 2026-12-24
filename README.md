@@ -10,13 +10,13 @@ Classifies photos of waste as **organic** or **recyclable** using transfer learn
 
 [How it works](#how-it-works) · [Results](#results) · [Getting started](#getting-started) · [Project layout](#project-layout)
 
-<img src="docs/media/demo.gif" width="760" alt="EcoClean web app classifying a photo of a crushed plastic bottle and then a photo of a banana, with a confidence score for each class">
+<img src="docs/media/demo.gif" width="760" alt="EcoClean web demo: a photo of a crushed plastic bottle is classified as recyclable, then a photo of a banana peel as organic, with a score for each class">
 
-<sub>Demo of the first version of the app (v1).</sub>
+<sub>The web demo. The model runs in the browser, so photos are not uploaded.</sub>
 
 </div>
 
-EcoClean covers the full path from raw images to a small web app: it checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
+This is a demo and learning project. EcoClean covers the full path from raw images to a small web app: it checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
 
 ## How it works
 
@@ -41,35 +41,39 @@ flowchart LR
 
 ## Results
 
-> [!NOTE]
-> These are the results of the first model (**v1**). The current notebook (**v2**) has not had a full training run yet, so it has no published results.
+Both models were scored on the same 198 test images, after duplicates were removed.
 
-| v1 on 198 test images, duplicates removed | Result |
-|---|:---:|
-| Accuracy | **85.4%** (95% CI 80.3–90.4%) |
-| Macro F1 | 0.853 |
-| ROC-AUC | 0.928 |
-
-| | v1 | v2 (current notebook) |
-|---|---|---|
+| | v1 | v2 (current) |
+|---|:---:|:---:|
+| Accuracy | 85.4% (95% CI 80.3–90.4%) | **93.9%** (95% CI 90.4–97.0%) |
+| Macro F1 | 0.853 | **0.939** |
+| ROC-AUC | 0.928 | **0.986** |
 | Input | 150 × 150, pixels / 255 | 224 × 224, VGG16 preprocessing in the model |
 | Head | Flatten, dense, dropout | Global average pooling, dropout, batch norm |
 | Duplicate check | No | Yes |
 
+<p align="center">
+  <img src="results/figures/confusion_matrix_and_roc.png" width="760" alt="v2 confusion matrix: 94 of 99 organic and 92 of 99 recyclable test images are correct. The ROC curve has an area of 0.99.">
+</p>
+
+Fine-tuning `block5` did not lower the validation loss, so the notebook kept the model from phase 1. The full scores are in [`results/test_metrics.json`](results/test_metrics.json).
+
 <details>
-<summary><b>v1 training history</b></summary>
+<summary><b>Training curves</b></summary>
 
 <br>
+
+**v2**
+
+<img src="results/figures/training_curves.png" width="760" alt="v2 accuracy and loss curves. Validation loss is lowest at epoch 7, before fine-tuning starts.">
+
+**v1**
 
 <img src="results/figures/v1_training_history.png" width="760" alt="v1 accuracy and loss curves for the frozen and fine-tuning phases">
 
 </details>
 
 ## Getting started
-
-### Train in Google Colab
-
-Open the [notebook in Colab](https://colab.research.google.com/github/esammostafa9-cloud/EcoClean-Waste-Classification/blob/main/notebooks/waste_classification_vgg16.ipynb), choose **Runtime → Change runtime type → T4 GPU**, then **Run all**. It needs no API keys, and the results download as `ecoclean_results.zip`.
 
 ### Run the app
 
@@ -79,11 +83,25 @@ Requires Python 3.12, ideally in a [virtual environment](https://docs.python.org
 git clone https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification.git && cd EcoClean-Waste-Classification && pip install -r requirements.txt
 ```
 
-Trained weights are not included. Copy `model.keras` from your Colab results next to `app.py`, then start the app at <http://127.0.0.1:7860>:
+Download the trained model (60 MB) and start the app at <http://127.0.0.1:7860>:
 
 ```bash
+curl -L -o model.keras https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/releases/latest/download/model.keras
 python app.py
 ```
+
+### Run the web demo
+
+The demo in [`site/`](site) runs the model in the browser with TensorFlow.js, so photos stay on the visitor's device. With `model.keras` in place, convert it and open <http://127.0.0.1:8000>:
+
+```bash
+python tools/export_web_model.py model.keras --metrics results/test_metrics.json
+python -m http.server --bind 127.0.0.1 --directory site
+```
+
+To put the demo on Hugging Face, run `python tools/build_hf_space.py` and upload everything in `outputs/huggingface-space/` to a new **Static** Space.
+
+<img src="docs/media/web-demo.png" width="760" alt="Home page of the EcoClean web demo, with the headline Organic or recyclable? next to a diagram that sorts an apple core, a bottle, a can and a leaf into two groups">
 
 ### Use the model from Python
 
@@ -96,6 +114,10 @@ from ecoclean.classifier import classify
 print(classify(Image.open("photo.jpg")))  # probability of "organic" and "recyclable"
 ```
 
+### Train it yourself in Google Colab
+
+Open the [notebook in Colab](https://colab.research.google.com/github/esammostafa9-cloud/EcoClean-Waste-Classification/blob/main/notebooks/waste_classification_vgg16.ipynb), choose **Runtime → Change runtime type → T4 GPU**, then **Run all**. It needs no API keys, and the results download as `ecoclean_results.zip`.
+
 ## Project layout
 
 ```text
@@ -105,9 +127,11 @@ print(classify(Image.open("photo.jpg")))  # probability of "organic" and "recycl
 │   └── class_names.json       Class order used by the model
 ├── notebooks/
 │   └── waste_classification_vgg16.ipynb   Data checks, training, evaluation, export
-├── results/                   v1 metrics, removed duplicates and charts
-├── tests/                     App, classifier and notebook tests
-├── docs/media/                Demo recording and social preview
+├── site/                      Web demo that runs the model in the browser
+├── tools/                     Convert the model for the web, and build the Hugging Face demo
+├── results/                   Metrics, removed duplicates and charts
+├── tests/                     App, notebook and web demo tests
+├── docs/media/                Demo recording and screenshots
 ├── requirements.txt           Packages for the app
 ├── requirements-dev.txt       Adds packages for the notebook, tests and linting
 └── .github/                   CI, security scans, issue templates
@@ -129,6 +153,7 @@ Bug reports and small pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUT
 
 - **Code:** [MIT](LICENSE)
 - **Dataset:** [*Waste Classification data*](https://www.kaggle.com/datasets/techsash/waste-classification-data) by Sashaank Sekar, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). No dataset images are stored here.
+- **Web demo:** TensorFlow.js ([Apache 2.0](site/vendor/tfjs-LICENSE.txt)) and the Geist font ([OFL 1.1](site/vendor/geist-LICENSE.txt))
 - **VGG16 weights:** Visual Geometry Group, University of Oxford, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 
 Details and conditions are in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
