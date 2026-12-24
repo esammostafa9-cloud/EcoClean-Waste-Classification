@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from tools.build_hf_space import allow_hugging_face_files
+from tools.build_hf_space import adapt_page
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 PAGES = sorted(SITE.glob("*.html"))
@@ -35,9 +35,17 @@ def test_page_can_only_contact_its_own_site(page):
     assert not re.search(r"<script(?![^>]*\ssrc=)|<style|\s(?:style|on\w+)=", html)
 
 
-def test_hugging_face_pages_may_load_files_from_its_cdn():
+def test_hugging_face_pages():
     for page in PAGES:
-        html = allow_hugging_face_files(page.read_text(encoding="utf-8"))
+        html = adapt_page(page.read_text(encoding="utf-8"))
         assert "connect-src 'self' https://*.hf.co;" in html
         assert "font-src 'self' https://*.hf.co;" in html
         assert "script-src 'self';" in html
+        assert '<script src="space.js" defer></script>' in html
+
+
+def test_try_page_preloads_its_modules():
+    # A private Hugging Face Space refuses files that a script asks for, so the page has to ask for them.
+    html = (SITE / "try.html").read_text(encoding="utf-8")
+    for module in re.findall(r'from "\./([^"]+)"', (SITE / "app.js").read_text(encoding="utf-8")):
+        assert f'<link rel="modulepreload" href="{module}">' in html
