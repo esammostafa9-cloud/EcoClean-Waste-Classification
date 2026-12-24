@@ -10,9 +10,9 @@ Classifies photos of waste as **organic** or **recyclable** using transfer learn
 
 [How it works](#how-it-works) · [Results](#results) · [Getting started](#getting-started) · [Project layout](#project-layout)
 
-<img src="docs/media/demo.gif" width="760" alt="EcoClean web app classifying a photo of a crushed plastic bottle and then a photo of a banana, with a confidence score for each class">
+<img src="docs/media/demo.gif" width="760" alt="EcoClean web demo: a photo of a crushed plastic bottle is classified as recyclable, then a photo of a banana peel as organic, with a score for each class">
 
-<sub>Demo of the first version of the app (v1).</sub>
+<sub>The web demo. The model runs in the browser, so photos are not uploaded.</sub>
 
 </div>
 

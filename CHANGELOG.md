@@ -10,6 +10,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Sem
 - `tools/export_web_model.py`, which converts the model for the web demo, and `tools/build_hf_space.py`, which prepares it for Hugging Face.
 - v2 metrics, confusion matrix and training curves.
 
+### Changed
+- New demo recording of the web demo, with public domain photos.
+
 ## [2.1.0] - 2026-12-24
 
 ### Added
