@@ -5,6 +5,8 @@ from pathlib import Path
 
 import pytest
 
+from tools.build_hf_space import allow_hugging_face_files
+
 SITE = Path(__file__).resolve().parents[1] / "site"
 PAGES = sorted(SITE.glob("*.html"))
 
@@ -31,3 +33,11 @@ def test_page_can_only_contact_its_own_site(page):
     assert rules["script-src"] == rules["style-src"] == rules["connect-src"] == "'self'"
     # The policy blocks inline code, so any left in the page would silently not work.
     assert not re.search(r"<script(?![^>]*\ssrc=)|<style|\s(?:style|on\w+)=", html)
+
+
+def test_hugging_face_pages_may_load_files_from_its_cdn():
+    for page in PAGES:
+        html = allow_hugging_face_files(page.read_text(encoding="utf-8"))
+        assert "connect-src 'self' https://*.hf.co;" in html
+        assert "font-src 'self' https://*.hf.co;" in html
+        assert "script-src 'self';" in html

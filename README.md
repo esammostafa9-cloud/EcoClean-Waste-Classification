@@ -16,7 +16,7 @@ Classifies photos of waste as **organic** or **recyclable** using transfer learn
 
 </div>
 
-EcoClean covers the full path from raw images to a small web app: it checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
+This is a demo and learning project. EcoClean covers the full path from raw images to a small web app: it checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
 
 ## How it works
 
@@ -99,6 +99,8 @@ python tools/export_web_model.py model.keras --metrics results/test_metrics.json
 python -m http.server --bind 127.0.0.1 --directory site
 ```
 
+To put the demo on Hugging Face, run `python tools/build_hf_space.py` and upload everything in `outputs/huggingface-space/` to a new **Static** Space.
+
 <img src="docs/media/web-demo.png" width="760" alt="Home page of the EcoClean web demo, with the headline Organic or recyclable? next to a diagram that sorts an apple core, a bottle, a can and a leaf into two groups">
 
 ### Use the model from Python
@@ -126,7 +128,7 @@ Open the [notebook in Colab](https://colab.research.google.com/github/esammostaf
 ├── notebooks/
 │   └── waste_classification_vgg16.ipynb   Data checks, training, evaluation, export
 ├── site/                      Web demo that runs the model in the browser
-├── tools/export_web_model.py  Converts the model for the web demo
+├── tools/                     Convert the model for the web, and build the Hugging Face demo
 ├── results/                   Metrics, removed duplicates and charts
 ├── tests/                     App, notebook and web demo tests
 ├── docs/media/                Demo recording and screenshots
