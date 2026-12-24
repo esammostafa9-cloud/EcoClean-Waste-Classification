@@ -6,17 +6,25 @@ Classifies photos of waste as **organic** or **recyclable** using transfer learn
 
 [![CI](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/ci.yml/badge.svg)](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/ci.yml) [![Security](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/security.yml/badge.svg)](https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification/actions/workflows/security.yml) ![Python 3.12](https://img.shields.io/badge/Python-3.12-3776AB?logo=python&logoColor=white) ![TensorFlow 2.22](https://img.shields.io/badge/TensorFlow-2.22-FF6F00?logo=tensorflow&logoColor=white) [![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/esammostafa9-cloud/EcoClean-Waste-Classification/blob/main/notebooks/waste_classification_vgg16.ipynb)
+[![Try the demo on Hugging Face](https://img.shields.io/badge/Hugging%20Face-Try%20the%20demo-FFD21E?logo=huggingface&logoColor=white)](https://huggingface.co/spaces/esamali99/EcoClean-Demo) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/esammostafa9-cloud/EcoClean-Waste-Classification/blob/main/notebooks/waste_classification_vgg16.ipynb)
 
-[How it works](#how-it-works) · [Results](#results) · [Getting started](#getting-started) · [Project layout](#project-layout)
+[Try the model](#try-the-model) · [How it works](#how-it-works) · [Results](#results) · [Getting started](#getting-started) · [Project layout](#project-layout) · [Limitations](#limitations)
 
-<img src="docs/media/demo.gif" width="760" alt="EcoClean web demo: a photo of a crushed plastic bottle is classified as recyclable, then a photo of a banana peel as organic, with a score for each class">
+<img src="docs/media/demo.gif" width="800" alt="EcoClean web demo: a photo of a crushed plastic bottle is classified as recyclable, then a photo of a banana peel as organic, with a score for each class">
 
-<sub>The web demo. The model runs in the browser, so photos are not uploaded.</sub>
+The model runs in your browser, so your photos are not uploaded. **[Try the web demo](https://huggingface.co/spaces/esamali99/EcoClean-Demo)**
 
 </div>
 
-This is a demo and learning project. EcoClean covers the full path from raw images to a small web app: it checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
+EcoClean is a demo and learning project that covers the full path from raw images to a small web app. It checks the data, removes duplicates, trains in two phases, evaluates with confidence intervals and exports a model the app can load.
+
+## Try the model
+
+**[Open the demo on Hugging Face](https://huggingface.co/spaces/esamali99/EcoClean-Demo)**, press **Try the demo** and choose a photo.
+
+- One item on a plain background works best.
+- You get a score for each class. Below 70% confidence, the demo says it is not sure.
+- The first visit downloads the model (30 MB). There is nothing to install.
 
 ## How it works
 
@@ -43,20 +51,20 @@ flowchart LR
 
 Both models were scored on the same 198 test images, after duplicates were removed.
 
+<div align="center">
+
 | | v1 | v2 (current) |
-|---|:---:|:---:|
-| Accuracy | 85.4% (95% CI 80.3–90.4%) | **93.9%** (95% CI 90.4–97.0%) |
-| Macro F1 | 0.853 | **0.939** |
-| ROC-AUC | 0.928 | **0.986** |
-| Input | 150 × 150, pixels / 255 | 224 × 224, VGG16 preprocessing in the model |
-| Head | Flatten, dense, dropout | Global average pooling, dropout, batch norm |
-| Duplicate check | No | Yes |
+|:---:|:---:|:---:|
+| **Accuracy** | 85.4% (95% CI 80.3–90.4%) | **93.9%** (95% CI 90.4–97.0%) |
+| **Macro F1** | 0.853 | **0.939** |
+| **ROC-AUC** | 0.928 | **0.986** |
+| **Input** | 150 × 150, pixels / 255 | 224 × 224, VGG16 preprocessing in the model |
+| **Head** | Flatten, dense, dropout | Global average pooling, dropout, batch norm |
+| **Duplicate check** | No | Yes |
 
-<p align="center">
-  <img src="results/figures/confusion_matrix_and_roc.png" width="760" alt="v2 confusion matrix: 94 of 99 organic and 92 of 99 recyclable test images are correct. The ROC curve has an area of 0.99.">
-</p>
+</div>
 
-Fine-tuning `block5` did not lower the validation loss, so the notebook kept the model from phase 1. The full scores are in [`results/test_metrics.json`](results/test_metrics.json).
+v2 classified 94 of the 99 organic and 92 of the 99 recyclable test images correctly. Fine-tuning `block5` did not lower the validation loss, so the notebook kept the model from phase 1. The full scores are in [`results/test_metrics.json`](results/test_metrics.json) and the charts in [`results/figures/`](results/figures).
 
 <details>
 <summary><b>Training curves</b></summary>
@@ -90,18 +98,16 @@ curl -L -o model.keras https://github.com/esammostafa9-cloud/EcoClean-Waste-Clas
 python app.py
 ```
 
-### Run the web demo
+### Run the web demo locally
 
-The demo in [`site/`](site) runs the model in the browser with TensorFlow.js, so photos stay on the visitor's device. With `model.keras` in place, convert it and open <http://127.0.0.1:8000>:
+The demo in [`site/`](site) uses TensorFlow.js. With `model.keras` in place, convert it and open <http://127.0.0.1:8000>:
 
 ```bash
 python tools/export_web_model.py model.keras --metrics results/test_metrics.json
 python -m http.server --bind 127.0.0.1 --directory site
 ```
 
-To put the demo on Hugging Face, run `python tools/build_hf_space.py` and upload everything in `outputs/huggingface-space/` to a new **Static** Space.
-
-<img src="docs/media/web-demo.png" width="760" alt="Home page of the EcoClean web demo, with the headline Organic or recyclable? next to a diagram that sorts an apple core, a bottle, a can and a leaf into two groups">
+To host your own copy, run `python tools/build_hf_space.py` and upload everything in `outputs/huggingface-space/` to a new **Static** Space on Hugging Face.
 
 ### Use the model from Python
 
