@@ -2,6 +2,7 @@
 
 import csv
 import json
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -33,6 +34,7 @@ def test_notebook_runs_end_to_end(tmp_path, monkeypatch):
     from PIL import Image
 
     from ecoclean import classifier
+    from tools.export_web_model import export
 
     monkeypatch.chdir(tmp_path)
     monkeypatch.setenv("MPLBACKEND", "Agg")
@@ -66,6 +68,15 @@ def test_notebook_runs_end_to_end(tmp_path, monkeypatch):
     monkeypatch.setattr(classifier, "MODEL_PATH", outputs / "model.keras")
     classifier.load_model.cache_clear()
     try:
-        assert sum(classifier.classify(Image.new("RGB", (300, 120))).values()) == pytest.approx(1.0, abs=1e-5)
+        photo = Image.effect_noise((300, 120), 90).convert("RGB")
+        in_python = classifier.classify(photo)
+        assert sum(in_python.values()) == pytest.approx(1.0, abs=1e-5)
+
+        # The web demo gives the same answer as Python.
+        export(classifier.load_model(), tmp_path / "web")
+        (tmp_path / "photo.rgba").write_bytes(photo.convert("RGBA").tobytes())
+        command = ["node", ROOT / "tests" / "site_model.mjs", tmp_path / "web", tmp_path / "photo.rgba"]
+        result = subprocess.run([*command, "300", "120"], capture_output=True, text=True, check=True)
+        assert json.loads(result.stdout.splitlines()[-1]) == pytest.approx(in_python, abs=0.01)
     finally:
         classifier.load_model.cache_clear()

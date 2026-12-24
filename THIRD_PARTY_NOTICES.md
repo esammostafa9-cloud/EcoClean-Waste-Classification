@@ -21,6 +21,13 @@ The photos were collected from the web, so individual images may still belong to
 - **License:** [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
 - The weights were trained on ImageNet, which has its own [terms of access](https://image-net.org/download).
 
+The trained EcoClean model is an adapted version: it contains VGG16's convolution weights, unchanged, and new final layers trained on the dataset above. The web demo stores the convolution weights at lower precision.
+
+## Web demo
+
+- **TensorFlow.js 4.22.0**, Google LLC, [Apache License 2.0](site/vendor/tfjs-LICENSE.txt). The only change is that the link to its source map was removed.
+- **Geist** font, The Geist Project Authors, [SIL Open Font License 1.1](site/vendor/geist-LICENSE.txt).
+
 ## Demo recording
 
 The sample photos shown in [`docs/media/demo.gif`](docs/media/demo.gif) belong to their respective owners. They are not covered by the MIT license.

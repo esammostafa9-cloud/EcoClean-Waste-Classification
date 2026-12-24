@@ -19,6 +19,7 @@ venv/
 /data/
 /outputs/
 /runs/
+/site/model/
 *.zip
 
 # Gradio

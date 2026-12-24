@@ -2,6 +2,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versions: [Semantic Versioning](https://semver.org/).
 
+## [2.2.0] - 2026-12-25
+
+### Added
+- Trained v2 model, attached to the release as `model.keras`. It gets 93.9% of the 198 test images right (95% CI 90.4–97.0%), up from 85.4% for v1.
+- Web demo in `site/`: a home page and a page that runs the model in the browser. Photos are not uploaded.
+- `tools/export_web_model.py`, which converts the model for the web demo.
+- v2 metrics, confusion matrix and training curves.
+
 ## [2.1.0] - 2026-12-24
 
 ### Added

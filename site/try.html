@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Only files from this site may load or be contacted, so a photo cannot be sent anywhere else. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' blob: data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Try the model | EcoClean</title>
+<meta name="description" content="Choose a photo of waste and see whether EcoClean thinks it is organic or recyclable. The photo stays on your device.">
+<meta name="theme-color" content="#06100b">
+<meta property="og:title" content="Try the EcoClean model">
+<meta property="og:description" content="A waste photo classifier that runs in your browser.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://raw.githubusercontent.com/esammostafa9-cloud/EcoClean-Waste-Classification/main/docs/media/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preload" href="vendor/geist.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#try">Skip to the model</a>
+
+<svg hidden>
+  <symbol id="apple" viewBox="60 20 200 230">
+    <path d="M157 76c-1-16 3-28 12-38l9 6c-7 9-10 19-9 32z"/><path d="M178 64c4-20 22-31 46-29-2 21-20 33-46 29z"/>
+    <path d="M104 116c-8-28 22-46 58-32 36-14 66 4 58 32-9 13-28 21-33 44-4 21 14 32 27 48-4 28-30 36-52 26-22 10-48 2-52-26 13-16 31-27 27-48-5-23-24-31-33-44z"/>
+    <path class="gap" d="M153 146c8 7 9 19 1 29-8-8-9-20-1-29zM172 146c-8 7-9 19-1 29 8-8 9-20 1-29z"/>
+  </symbol>
+  <symbol id="bottle" viewBox="60 20 200 230">
+    <rect x="143" y="34" width="34" height="19" rx="3"/>
+    <path d="M145 60h30v14c0 17 25 23 25 50v106c0 8-5 13-13 13h-54c-8 0-13-5-13-13V124c0-27 25-33 25-50z"/>
+    <path class="gap" d="M118 138.5h84v7h-84zM118 190.5h84v7h-84z"/>
+  </symbol>
+  <symbol id="unknown" viewBox="60 20 200 230">
+    <path class="stroke" d="M118 96c0-26 18-42 43-42s43 16 43 40c0 34-43 36-43 72"/><circle cx="161" cy="208" r="13"/>
+  </symbol>
+</svg>
+
+<div class="top">
+  <nav aria-label="Main">
+    <a class="logo" href="index.html"><img src="icon.svg" alt="" width="24" height="24">EcoClean</a>
+    <div class="links">
+      <a href="index.html#how">How it works</a>
+      <a href="index.html#score">Accuracy</a>
+      <a href="index.html#limits">Limits</a>
+    </div>
+    <div class="actions">
+      <a class="button ghost" href="https://github.com/esammostafa9-cloud/EcoClean-Waste-Classification">View code</a>
+      <a class="button green" href="try.html" aria-current="page">Try it</a>
+    </div>
+  </nav>
+</div>
+
+<main id="try" class="try wrap" tabindex="-1">
+  <div class="section-head">
+    <h1>Try the model</h1>
+    <p>One item on a plain background works best.</p>
+  </div>
+  <div class="bench">
+    <div class="photo" id="photo">
+      <input type="file" id="file" accept="image/*" aria-describedby="photo-help">
+      <label for="file" id="picker">
+        <svg class="upload" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 33V9m0 0-9 9m9-9 9 9M8 31v8h32v-8"/></svg>
+        <strong>Choose a photo</strong>
+        <span id="photo-help">or drop or paste one here</span>
+      </label>
+      <img id="preview" alt="The photo you chose" hidden>
+      <label for="file" class="change" id="change" hidden>Choose another photo</label>
+    </div>
+    <div class="answer" id="answer" data-state="idle">
+      <svg id="answer-icon" aria-hidden="true"><use href="#unknown"/></svg>
+      <div class="answer-text" role="status" aria-live="polite">
+        <b id="answer-title">The answer shows here</b>
+        <span id="answer-detail"></span>
+      </div>
+      <progress id="progress" max="1" value="0" aria-label="Model download" hidden></progress>
+      <dl id="scores" hidden>
+        <div><dt>Organic</dt><dd id="score-organic"></dd></div>
+        <div><dt>Recyclable</dt><dd id="score-recyclable"></dd></div>
+        <div class="split" aria-hidden="true"><i id="bar"></i></div>
+      </dl>
+    </div>
+  </div>
+  <p class="fine">Your photo is never uploaded. The model can be wrong, and it doesn't know your local recycling rules.</p>
+</main>
+
+<noscript><p class="noscript">Turn on JavaScript to try the model.</p></noscript>
+<script src="vendor/tf.es2017.min.js" defer></script>
+<script src="app.js" type="module"></script>
+</body>
+</html>
